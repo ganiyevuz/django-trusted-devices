@@ -35,7 +35,7 @@ and enables per-device control over access and session management.
 ## 📦 Installation
 
 ```bash
-pip install django-trusted-device
+pip install django-trusted-devices
 ```
 
 Add to your `INSTALLED_APPS`:
