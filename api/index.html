@@ -831,15 +831,15 @@
 <p>Authenticate with credentials and receive access/refresh tokens with a <code>device_uid</code>.</p>
 <p><strong>Request:</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;username&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;john&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;password&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;secret123&quot;</span>
+<span class="w">  </span><span class="nt">"username"</span><span class="p">:</span><span class="w"> </span><span class="s2">"john"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"password"</span><span class="p">:</span><span class="w"> </span><span class="s2">"secret123"</span>
 <span class="p">}</span>
 </code></pre></div>
 <p><strong>Response <code>200</code>:</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;refresh&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;eyJ0eXAiOiJKV1...&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;access&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;eyJ0eXAiOiJKV1...&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;device_uid&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;</span>
+<span class="w">  </span><span class="nt">"refresh"</span><span class="p">:</span><span class="w"> </span><span class="s2">"eyJ0eXAiOiJKV1..."</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"access"</span><span class="p">:</span><span class="w"> </span><span class="s2">"eyJ0eXAiOiJKV1..."</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"device_uid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"a1b2c3d4-e5f6-7890-abcd-ef1234567890"</span>
 <span class="p">}</span>
 </code></pre></div>
 <p><strong>Errors:</strong></p>
@@ -866,13 +866,13 @@
 <p>Exchange a valid refresh token for a new access token.</p>
 <p><strong>Request:</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;refresh&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;eyJ0eXAiOiJKV1...&quot;</span>
+<span class="w">  </span><span class="nt">"refresh"</span><span class="p">:</span><span class="w"> </span><span class="s2">"eyJ0eXAiOiJKV1..."</span>
 <span class="p">}</span>
 </code></pre></div>
 <p><strong>Response <code>200</code>:</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;access&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;eyJ0eXAiOiJKV1...&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;refresh&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;eyJ0eXAiOiJKV1...&quot;</span>
+<span class="w">  </span><span class="nt">"access"</span><span class="p">:</span><span class="w"> </span><span class="s2">"eyJ0eXAiOiJKV1..."</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"refresh"</span><span class="p">:</span><span class="w"> </span><span class="s2">"eyJ0eXAiOiJKV1..."</span>
 <span class="p">}</span>
 </code></pre></div>
 <p>The <code>refresh</code> field is only returned when <code>ROTATE_REFRESH_TOKENS</code> is enabled.</p>
@@ -903,7 +903,7 @@
 <p>Verify that a token is valid and its device still exists.</p>
 <p><strong>Request:</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;token&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;eyJ0eXAiOiJKV1...&quot;</span>
+<span class="w">  </span><span class="nt">"token"</span><span class="p">:</span><span class="w"> </span><span class="s2">"eyJ0eXAiOiJKV1..."</span>
 <span class="p">}</span>
 </code></pre></div>
 <p><strong>Response <code>200</code>:</strong> Empty body (token is valid).</p>
@@ -937,28 +937,34 @@
 <p><strong>Response <code>200</code>:</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">[</span>
 <span class="w">  </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;device_uid&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;a1b2c3d4-...&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Work Laptop&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;user_agent&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Mozilla/5.0 ...&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;ip_address&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;203.0.113.42&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;country&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;United States&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;region&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;California&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;city&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;San Francisco&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;last_seen&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2026-03-22T10:30:00Z&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;created_at&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2026-03-15T08:00:00Z&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;is_current&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">    </span><span class="nt">"device_uid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"a1b2c3d4-..."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Work Laptop"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"user_agent"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Mozilla/5.0 ..."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"ip_address"</span><span class="p">:</span><span class="w"> </span><span class="s2">"203.0.113.42"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"last_ip"</span><span class="p">:</span><span class="w"> </span><span class="s2">"203.0.113.42"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"country"</span><span class="p">:</span><span class="w"> </span><span class="s2">"United States"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"region"</span><span class="p">:</span><span class="w"> </span><span class="s2">"California"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"city"</span><span class="p">:</span><span class="w"> </span><span class="s2">"San Francisco"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"last_seen"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-03-22T10:30:00Z"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"created_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-03-15T08:00:00Z"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"can_update_other_devices"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"can_delete_other_devices"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"is_current"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
 <span class="w">  </span><span class="p">},</span>
 <span class="w">  </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;device_uid&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;e5f6g7h8-...&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;user_agent&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;okhttp/4.12.0&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;ip_address&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;198.51.100.7&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;country&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Germany&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;region&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Berlin&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;city&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Berlin&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;last_seen&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2026-03-20T14:22:00Z&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;created_at&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2026-03-10T09:15:00Z&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;is_current&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">    </span><span class="nt">"device_uid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"e5f6g7h8-..."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"user_agent"</span><span class="p">:</span><span class="w"> </span><span class="s2">"okhttp/4.12.0"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"ip_address"</span><span class="p">:</span><span class="w"> </span><span class="s2">"198.51.100.7"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"last_ip"</span><span class="p">:</span><span class="w"> </span><span class="s2">"198.51.100.23"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"country"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Germany"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"region"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Berlin"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"city"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Berlin"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"last_seen"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-03-20T14:22:00Z"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"created_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-03-10T09:15:00Z"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"can_update_other_devices"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"can_delete_other_devices"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"is_current"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">]</span>
 </code></pre></div>
@@ -967,16 +973,16 @@
 <p>Update a device's name and permission flags. You cannot modify your own device (use <code>/logout</code> to revoke your session). You also cannot grant permissions that your current device doesn't have (escalation prevention).</p>
 <p><strong>Request:</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;My iPhone&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;can_delete_other_devices&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;can_update_other_devices&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"My iPhone"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"can_delete_other_devices"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"can_update_other_devices"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
 <span class="p">}</span>
 </code></pre></div>
 <p><strong>Response <code>200</code>:</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;My iPhone&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;can_delete_other_devices&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;can_update_other_devices&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"My iPhone"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"can_delete_other_devices"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"can_update_other_devices"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
 <span class="p">}</span>
 </code></pre></div>
 <p><strong>Errors:</strong></p>
@@ -1073,7 +1079,7 @@
 <p><strong>Request:</strong> No body required.</p>
 <p><strong>Response <code>204</code>:</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;revoked_count&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span>
+<span class="w">  </span><span class="nt">"revoked_count"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span>
 <span class="p">}</span>
 </code></pre></div>
 <hr />
@@ -1110,7 +1116,12 @@
 <tr>
 <td><code>ip_address</code></td>
 <td><code>GenericIPAddressField</code></td>
-<td>Client IP address</td>
+<td>Client IP address at registration</td>
+</tr>
+<tr>
+<td><code>last_ip</code></td>
+<td><code>GenericIPAddressField</code></td>
+<td>Most recently observed IP (used for hijack detection)</td>
 </tr>
 <tr>
 <td><code>country</code></td>

@@ -719,7 +719,7 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">on_new_device</span><span class="p">(</span><span class="n">sender</span><span class="p">,</span> <span class="n">user</span><span class="p">,</span> <span class="n">device</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
     <span class="n">send_push_notification</span><span class="p">(</span>
         <span class="n">user</span><span class="p">,</span>
-        <span class="sa">f</span><span class="s2">&quot;New login from </span><span class="si">{</span><span class="n">device</span><span class="o">.</span><span class="n">city</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">device</span><span class="o">.</span><span class="n">country</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="sa">f</span><span class="s2">"New login from </span><span class="si">{</span><span class="n">device</span><span class="o">.</span><span class="n">city</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">device</span><span class="o">.</span><span class="n">country</span><span class="si">}</span><span class="s2">"</span>
     <span class="p">)</span>
 </code></pre></div>
 <hr />
@@ -756,7 +756,7 @@
 
 <span class="nd">@receiver</span><span class="p">(</span><span class="n">device_revoked</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">on_device_removed</span><span class="p">(</span><span class="n">sender</span><span class="p">,</span> <span class="n">user</span><span class="p">,</span> <span class="n">device_uid</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-    <span class="n">audit_log</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Device </span><span class="si">{</span><span class="n">device_uid</span><span class="si">}</span><span class="s2"> revoked for user </span><span class="si">{</span><span class="n">user</span><span class="o">.</span><span class="n">pk</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="n">audit_log</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Device </span><span class="si">{</span><span class="n">device_uid</span><span class="si">}</span><span class="s2"> revoked for user </span><span class="si">{</span><span class="n">user</span><span class="o">.</span><span class="n">pk</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </code></pre></div>
 <hr />
 <h3 id="suspicious_login"><code>suspicious_login</code><a class="headerlink" href="#suspicious_login" title="Permanent link">&para;</a></h3>
@@ -799,11 +799,11 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">on_suspicious_login</span><span class="p">(</span><span class="n">sender</span><span class="p">,</span> <span class="n">user</span><span class="p">,</span> <span class="n">device</span><span class="p">,</span> <span class="n">previous_countries</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
     <span class="n">send_email</span><span class="p">(</span>
         <span class="n">user</span><span class="o">.</span><span class="n">email</span><span class="p">,</span>
-        <span class="n">subject</span><span class="o">=</span><span class="s2">&quot;Security Alert: New login from a new location&quot;</span><span class="p">,</span>
+        <span class="n">subject</span><span class="o">=</span><span class="s2">"Security Alert: New login from a new location"</span><span class="p">,</span>
         <span class="n">body</span><span class="o">=</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;We detected a login from </span><span class="si">{</span><span class="n">device</span><span class="o">.</span><span class="n">city</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">device</span><span class="o">.</span><span class="n">country</span><span class="si">}</span><span class="s2">. &quot;</span>
-            <span class="sa">f</span><span class="s2">&quot;Your previous logins were from: </span><span class="si">{</span><span class="s1">&#39;, &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">previous_countries</span><span class="p">)</span><span class="si">}</span><span class="s2">.</span><span class="se">\n\n</span><span class="s2">&quot;</span>
-            <span class="sa">f</span><span class="s2">&quot;If this wasn&#39;t you, revoke this device immediately.&quot;</span>
+            <span class="sa">f</span><span class="s2">"We detected a login from </span><span class="si">{</span><span class="n">device</span><span class="o">.</span><span class="n">city</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">device</span><span class="o">.</span><span class="n">country</span><span class="si">}</span><span class="s2">. "</span>
+            <span class="sa">f</span><span class="s2">"Your previous logins were from: </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">previous_countries</span><span class="p">)</span><span class="si">}</span><span class="s2">.</span><span class="se">\n\n</span><span class="s2">"</span>
+            <span class="sa">f</span><span class="s2">"If this wasn't you, revoke this device immediately."</span>
         <span class="p">),</span>
     <span class="p">)</span>
 </code></pre></div>
@@ -848,7 +848,7 @@
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">django.apps</span><span class="w"> </span><span class="kn">import</span> <span class="n">AppConfig</span>
 
 <span class="k">class</span><span class="w"> </span><span class="nc">MyAppConfig</span><span class="p">(</span><span class="n">AppConfig</span><span class="p">):</span>
-    <span class="n">name</span> <span class="o">=</span> <span class="s2">&quot;myapp&quot;</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="s2">"myapp"</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">ready</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">signal_handlers</span>  <span class="c1"># noqa</span>

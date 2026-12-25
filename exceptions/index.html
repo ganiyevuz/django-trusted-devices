@@ -849,8 +849,8 @@
 <h2 id="error-response-format">Error Response Format<a class="headerlink" href="#error-response-format" title="Permanent link">&para;</a></h2>
 <p>All API errors follow DRF's standard format:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;detail&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;This session device is no longer valid.&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;code&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;device_not_recognized&quot;</span>
+<span class="w">  </span><span class="nt">"detail"</span><span class="p">:</span><span class="w"> </span><span class="s2">"This session device is no longer valid."</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"code"</span><span class="p">:</span><span class="w"> </span><span class="s2">"device_not_recognized"</span>
 <span class="p">}</span>
 </code></pre></div>
 <p>The <code>code</code> field is stable across versions — use it for programmatic error handling instead of matching on the message string.</p>
@@ -879,7 +879,7 @@
 
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">exc</span><span class="p">,</span> <span class="n">DeviceNotRecognized</span><span class="p">):</span>
         <span class="c1"># Add a custom header to signal the client to re-authenticate</span>
-        <span class="n">response</span><span class="p">[</span><span class="s1">&#39;X-Device-Revoked&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s1">&#39;true&#39;</span>
+        <span class="n">response</span><span class="p">[</span><span class="s1">'X-Device-Revoked'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'true'</span>
 
     <span class="k">return</span> <span class="n">response</span>
 </code></pre></div>

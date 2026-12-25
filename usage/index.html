@@ -783,13 +783,13 @@
 
 <h1 id="usage-guide">🧩 Usage Guide<a class="headerlink" href="#usage-guide" title="Permanent link">&para;</a></h1>
 <h2 id="installation">📦 Installation<a class="headerlink" href="#installation" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>django-trusted-device
+<div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>django-trusted-devices
 </code></pre></div>
 <p>Add to your <code>INSTALLED_APPS</code>:</p>
 <div class="highlight"><pre><span></span><code><span class="n">INSTALLED_APPS</span> <span class="o">=</span> <span class="p">[</span>
     <span class="o">...</span>
-    <span class="s1">&#39;trusted_devices&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;rest_framework_simplejwt.token_blacklist&#39;</span><span class="p">,</span>  <span class="c1"># optional, for token rotation</span>
+    <span class="s1">'trusted_devices'</span><span class="p">,</span>
+    <span class="s1">'rest_framework_simplejwt.token_blacklist'</span><span class="p">,</span>  <span class="c1"># optional, for token rotation</span>
 <span class="p">]</span>
 </code></pre></div>
 <p>Run migrations:</p>
@@ -801,18 +801,18 @@
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">timedelta</span>
 
 <span class="n">REST_FRAMEWORK</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s1">&#39;DEFAULT_AUTHENTICATION_CLASSES&#39;</span><span class="p">:</span> <span class="p">(</span>
-        <span class="s1">&#39;trusted_devices.authentication.TrustedDeviceAuthentication&#39;</span><span class="p">,</span>
+    <span class="s1">'DEFAULT_AUTHENTICATION_CLASSES'</span><span class="p">:</span> <span class="p">(</span>
+        <span class="s1">'trusted_devices.authentication.TrustedDeviceAuthentication'</span><span class="p">,</span>
     <span class="p">),</span>
 <span class="p">}</span>
 
 <span class="n">SIMPLE_JWT</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;ACCESS_TOKEN_LIFETIME&quot;</span><span class="p">:</span> <span class="n">timedelta</span><span class="p">(</span><span class="n">minutes</span><span class="o">=</span><span class="mi">60</span><span class="p">),</span>
-    <span class="s2">&quot;REFRESH_TOKEN_LIFETIME&quot;</span><span class="p">:</span> <span class="n">timedelta</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="mi">30</span><span class="p">),</span>
-    <span class="s2">&quot;AUTH_HEADER_TYPES&quot;</span><span class="p">:</span> <span class="p">(</span><span class="s2">&quot;Bearer&quot;</span><span class="p">,),</span>
-    <span class="s2">&quot;TOKEN_OBTAIN_SERIALIZER&quot;</span><span class="p">:</span> <span class="s1">&#39;trusted_devices.serializers.TrustedDeviceTokenObtainPairSerializer&#39;</span><span class="p">,</span>
-    <span class="s2">&quot;TOKEN_REFRESH_SERIALIZER&quot;</span><span class="p">:</span> <span class="s1">&#39;trusted_devices.serializers.TrustedDeviceTokenRefreshSerializer&#39;</span><span class="p">,</span>
-    <span class="s2">&quot;TOKEN_VERIFY_SERIALIZER&quot;</span><span class="p">:</span> <span class="s1">&#39;trusted_devices.serializers.TrustedDeviceTokenVerifySerializer&#39;</span><span class="p">,</span>
+    <span class="s2">"ACCESS_TOKEN_LIFETIME"</span><span class="p">:</span> <span class="n">timedelta</span><span class="p">(</span><span class="n">minutes</span><span class="o">=</span><span class="mi">60</span><span class="p">),</span>
+    <span class="s2">"REFRESH_TOKEN_LIFETIME"</span><span class="p">:</span> <span class="n">timedelta</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="mi">30</span><span class="p">),</span>
+    <span class="s2">"AUTH_HEADER_TYPES"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"Bearer"</span><span class="p">,),</span>
+    <span class="s2">"TOKEN_OBTAIN_SERIALIZER"</span><span class="p">:</span> <span class="s1">'trusted_devices.serializers.TrustedDeviceTokenObtainPairSerializer'</span><span class="p">,</span>
+    <span class="s2">"TOKEN_REFRESH_SERIALIZER"</span><span class="p">:</span> <span class="s1">'trusted_devices.serializers.TrustedDeviceTokenRefreshSerializer'</span><span class="p">,</span>
+    <span class="s2">"TOKEN_VERIFY_SERIALIZER"</span><span class="p">:</span> <span class="s1">'trusted_devices.serializers.TrustedDeviceTokenVerifySerializer'</span><span class="p">,</span>
 <span class="p">}</span>
 </code></pre></div>
 <h2 id="token-views">🔐 Token Views<a class="headerlink" href="#token-views" title="Permanent link">&para;</a></h2>
@@ -824,9 +824,9 @@
 <span class="p">)</span>
 
 <span class="n">urlpatterns</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="n">path</span><span class="p">(</span><span class="s1">&#39;api/token&#39;</span><span class="p">,</span> <span class="n">TrustedDeviceTokenObtainPairView</span><span class="o">.</span><span class="n">as_view</span><span class="p">()),</span>
-    <span class="n">path</span><span class="p">(</span><span class="s1">&#39;api/token/refresh&#39;</span><span class="p">,</span> <span class="n">TrustedDeviceTokenRefreshView</span><span class="o">.</span><span class="n">as_view</span><span class="p">()),</span>
-    <span class="n">path</span><span class="p">(</span><span class="s1">&#39;api/token/verify&#39;</span><span class="p">,</span> <span class="n">TrustedDeviceTokenVerifyView</span><span class="o">.</span><span class="n">as_view</span><span class="p">()),</span>
+    <span class="n">path</span><span class="p">(</span><span class="s1">'api/token'</span><span class="p">,</span> <span class="n">TrustedDeviceTokenObtainPairView</span><span class="o">.</span><span class="n">as_view</span><span class="p">()),</span>
+    <span class="n">path</span><span class="p">(</span><span class="s1">'api/token/refresh'</span><span class="p">,</span> <span class="n">TrustedDeviceTokenRefreshView</span><span class="o">.</span><span class="n">as_view</span><span class="p">()),</span>
+    <span class="n">path</span><span class="p">(</span><span class="s1">'api/token/verify'</span><span class="p">,</span> <span class="n">TrustedDeviceTokenVerifyView</span><span class="o">.</span><span class="n">as_view</span><span class="p">()),</span>
 <span class="p">]</span>
 </code></pre></div>
 <hr />
@@ -834,7 +834,7 @@
 <p>Use the provided <code>TrustedDeviceViewSet</code>:</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">trusted_devices.views</span><span class="w"> </span><span class="kn">import</span> <span class="n">TrustedDeviceViewSet</span>
 
-<span class="n">router</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="sa">r</span><span class="s1">&#39;trusted-devices&#39;</span><span class="p">,</span> <span class="n">TrustedDeviceViewSet</span><span class="p">,</span> <span class="n">basename</span><span class="o">=</span><span class="s1">&#39;trusted-device&#39;</span><span class="p">)</span>
+<span class="n">router</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="sa">r</span><span class="s1">'trusted-devices'</span><span class="p">,</span> <span class="n">TrustedDeviceViewSet</span><span class="p">,</span> <span class="n">basename</span><span class="o">=</span><span class="s1">'trusted-device'</span><span class="p">)</span>
 </code></pre></div>
 <p>Endpoints:</p>
 <table>
@@ -876,14 +876,14 @@
 <hr />
 <h2 id="settings">⚙️ Settings<a class="headerlink" href="#settings" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="n">TRUSTED_DEVICE</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;DELETE_DELAY_MINUTES&quot;</span><span class="p">:</span> <span class="mi">60</span> <span class="o">*</span> <span class="mi">24</span><span class="p">,</span>       <span class="c1"># 24 hours before a device can be deleted</span>
-    <span class="s2">&quot;UPDATE_DELAY_MINUTES&quot;</span><span class="p">:</span> <span class="mi">60</span><span class="p">,</span>            <span class="c1"># 1 hour before a device can be edited</span>
-    <span class="s2">&quot;ALLOW_GLOBAL_DELETE&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>           <span class="c1"># Enable/disable device deletion globally</span>
-    <span class="s2">&quot;ALLOW_GLOBAL_UPDATE&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>           <span class="c1"># Enable/disable device editing globally</span>
-    <span class="s2">&quot;MAX_DEVICES_PER_USER&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>          <span class="c1"># None = unlimited, or set e.g. 5</span>
-    <span class="s2">&quot;GEOLOCATION_BACKEND&quot;</span><span class="p">:</span> <span class="s2">&quot;trusted_devices.utils.get_location_data&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;DEFAULT_CAN_UPDATE_OTHER_DEVICES&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>   <span class="c1"># Default perm for new devices</span>
-    <span class="s2">&quot;DEFAULT_CAN_DELETE_OTHER_DEVICES&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>   <span class="c1"># Default perm for new devices</span>
+    <span class="s2">"DELETE_DELAY_MINUTES"</span><span class="p">:</span> <span class="mi">60</span> <span class="o">*</span> <span class="mi">24</span><span class="p">,</span>       <span class="c1"># 24 hours before a device can be deleted</span>
+    <span class="s2">"UPDATE_DELAY_MINUTES"</span><span class="p">:</span> <span class="mi">60</span><span class="p">,</span>            <span class="c1"># 1 hour before a device can be edited</span>
+    <span class="s2">"ALLOW_GLOBAL_DELETE"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>           <span class="c1"># Enable/disable device deletion globally</span>
+    <span class="s2">"ALLOW_GLOBAL_UPDATE"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>           <span class="c1"># Enable/disable device editing globally</span>
+    <span class="s2">"MAX_DEVICES_PER_USER"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>          <span class="c1"># None = unlimited, or set e.g. 5</span>
+    <span class="s2">"GEOLOCATION_BACKEND"</span><span class="p">:</span> <span class="s2">"trusted_devices.utils.get_location_data"</span><span class="p">,</span>
+    <span class="s2">"DEFAULT_CAN_UPDATE_OTHER_DEVICES"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>   <span class="c1"># Default perm for new devices</span>
+    <span class="s2">"DEFAULT_CAN_DELETE_OTHER_DEVICES"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>   <span class="c1"># Default perm for new devices</span>
 <span class="p">}</span>
 </code></pre></div>
 <h3 id="settings-reference">Settings Reference<a class="headerlink" href="#settings-reference" title="Permanent link">&para;</a></h3>

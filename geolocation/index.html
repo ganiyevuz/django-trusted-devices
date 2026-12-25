@@ -785,7 +785,7 @@
 <p>By default, Django Trusted Devices uses <a href="https://ipapi.co">ipapi.co</a> for IP geolocation. You can replace it with any provider by configuring the <code>GEOLOCATION_BACKEND</code> setting.</p>
 <h2 id="configuration">Configuration<a class="headerlink" href="#configuration" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="n">TRUSTED_DEVICE</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;GEOLOCATION_BACKEND&quot;</span><span class="p">:</span> <span class="s2">&quot;myapp.geo.maxmind_lookup&quot;</span><span class="p">,</span>
+    <span class="s2">"GEOLOCATION_BACKEND"</span><span class="p">:</span> <span class="s2">"myapp.geo.maxmind_lookup"</span><span class="p">,</span>
 <span class="p">}</span>
 </code></pre></div>
 <h2 id="backend-contract">Backend Contract<a class="headerlink" href="#backend-contract" title="Permanent link">&para;</a></h2>
@@ -800,9 +800,9 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">my_backend</span><span class="p">(</span><span class="n">ip</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">LocationData</span><span class="p">:</span>
     <span class="c1"># Your logic here</span>
     <span class="k">return</span> <span class="p">{</span>
-        <span class="s2">&quot;country&quot;</span><span class="p">:</span> <span class="s2">&quot;United States&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;region&quot;</span><span class="p">:</span> <span class="s2">&quot;California&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;city&quot;</span><span class="p">:</span> <span class="s2">&quot;San Francisco&quot;</span><span class="p">,</span>
+        <span class="s2">"country"</span><span class="p">:</span> <span class="s2">"United States"</span><span class="p">,</span>
+        <span class="s2">"region"</span><span class="p">:</span> <span class="s2">"California"</span><span class="p">,</span>
+        <span class="s2">"city"</span><span class="p">:</span> <span class="s2">"San Francisco"</span><span class="p">,</span>
     <span class="p">}</span>
 </code></pre></div>
 <h3 id="type-definitions">Type Definitions<a class="headerlink" href="#type-definitions" title="Permanent link">&para;</a></h3>
@@ -830,22 +830,22 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">geoip2.database</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">trusted_devices.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">LocationData</span>
 
-<span class="n">_reader</span> <span class="o">=</span> <span class="n">geoip2</span><span class="o">.</span><span class="n">database</span><span class="o">.</span><span class="n">Reader</span><span class="p">(</span><span class="s1">&#39;/path/to/GeoLite2-City.mmdb&#39;</span><span class="p">)</span>
+<span class="n">_reader</span> <span class="o">=</span> <span class="n">geoip2</span><span class="o">.</span><span class="n">database</span><span class="o">.</span><span class="n">Reader</span><span class="p">(</span><span class="s1">'/path/to/GeoLite2-City.mmdb'</span><span class="p">)</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">maxmind_lookup</span><span class="p">(</span><span class="n">ip</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">LocationData</span><span class="p">:</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="n">response</span> <span class="o">=</span> <span class="n">_reader</span><span class="o">.</span><span class="n">city</span><span class="p">(</span><span class="n">ip</span><span class="p">)</span>
         <span class="k">return</span> <span class="p">{</span>
-            <span class="s2">&quot;country&quot;</span><span class="p">:</span> <span class="n">response</span><span class="o">.</span><span class="n">country</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
-            <span class="s2">&quot;region&quot;</span><span class="p">:</span> <span class="n">response</span><span class="o">.</span><span class="n">subdivisions</span><span class="o">.</span><span class="n">most_specific</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
-            <span class="s2">&quot;city&quot;</span><span class="p">:</span> <span class="n">response</span><span class="o">.</span><span class="n">city</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+            <span class="s2">"country"</span><span class="p">:</span> <span class="n">response</span><span class="o">.</span><span class="n">country</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+            <span class="s2">"region"</span><span class="p">:</span> <span class="n">response</span><span class="o">.</span><span class="n">subdivisions</span><span class="o">.</span><span class="n">most_specific</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+            <span class="s2">"city"</span><span class="p">:</span> <span class="n">response</span><span class="o">.</span><span class="n">city</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
         <span class="p">}</span>
     <span class="k">except</span> <span class="p">(</span><span class="n">geoip2</span><span class="o">.</span><span class="n">errors</span><span class="o">.</span><span class="n">AddressNotFoundError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">):</span>
         <span class="k">return</span> <span class="p">{}</span>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><span class="c1"># settings.py</span>
 <span class="n">TRUSTED_DEVICE</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;GEOLOCATION_BACKEND&quot;</span><span class="p">:</span> <span class="s2">&quot;myapp.geo.maxmind_lookup&quot;</span><span class="p">,</span>
+    <span class="s2">"GEOLOCATION_BACKEND"</span><span class="p">:</span> <span class="s2">"myapp.geo.maxmind_lookup"</span><span class="p">,</span>
 <span class="p">}</span>
 </code></pre></div>
 <h3 id="ip-apicom">ip-api.com<a class="headerlink" href="#ip-apicom" title="Permanent link">&para;</a></h3>
@@ -856,15 +856,15 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">ip_api_lookup</span><span class="p">(</span><span class="n">ip</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">LocationData</span><span class="p">:</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="k">with</span> <span class="n">Client</span><span class="p">(</span><span class="n">timeout</span><span class="o">=</span><span class="mf">5.0</span><span class="p">)</span> <span class="k">as</span> <span class="n">client</span><span class="p">:</span>
-            <span class="n">response</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;http://ip-api.com/json/</span><span class="si">{</span><span class="n">ip</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="n">response</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="sa">f</span><span class="s2">"http://ip-api.com/json/</span><span class="si">{</span><span class="n">ip</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
             <span class="n">response</span><span class="o">.</span><span class="n">raise_for_status</span><span class="p">()</span>
             <span class="n">data</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
-            <span class="k">if</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;status&quot;</span><span class="p">)</span> <span class="o">!=</span> <span class="s2">&quot;success&quot;</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"status"</span><span class="p">)</span> <span class="o">!=</span> <span class="s2">"success"</span><span class="p">:</span>
                 <span class="k">return</span> <span class="p">{}</span>
             <span class="k">return</span> <span class="p">{</span>
-                <span class="s2">&quot;country&quot;</span><span class="p">:</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;country&quot;</span><span class="p">),</span>
-                <span class="s2">&quot;region&quot;</span><span class="p">:</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;regionName&quot;</span><span class="p">),</span>
-                <span class="s2">&quot;city&quot;</span><span class="p">:</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;city&quot;</span><span class="p">),</span>
+                <span class="s2">"country"</span><span class="p">:</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"country"</span><span class="p">),</span>
+                <span class="s2">"region"</span><span class="p">:</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"regionName"</span><span class="p">),</span>
+                <span class="s2">"city"</span><span class="p">:</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"city"</span><span class="p">),</span>
             <span class="p">}</span>
     <span class="k">except</span> <span class="p">(</span><span class="n">HTTPError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">):</span>
         <span class="k">return</span> <span class="p">{}</span>
@@ -878,7 +878,7 @@
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><span class="c1"># settings.py</span>
 <span class="n">TRUSTED_DEVICE</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;GEOLOCATION_BACKEND&quot;</span><span class="p">:</span> <span class="s2">&quot;myapp.geo.no_geolocation&quot;</span><span class="p">,</span>
+    <span class="s2">"GEOLOCATION_BACKEND"</span><span class="p">:</span> <span class="s2">"myapp.geo.no_geolocation"</span><span class="p">,</span>
 <span class="p">}</span>
 </code></pre></div>
 <hr />
