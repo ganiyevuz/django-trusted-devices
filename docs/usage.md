@@ -3,7 +3,7 @@
 ## 📦 Installation
 
 ```bash
-pip install django-trusted-device
+pip install django-trusted-devices
 ```
 
 Add to your `INSTALLED_APPS`:
